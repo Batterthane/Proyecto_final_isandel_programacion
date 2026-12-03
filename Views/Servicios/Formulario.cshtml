@@ -1,0 +1,31 @@
+@model Servicio
+@{
+    var editando = Model.Id != 0;
+    ViewData["Title"] = editando ? "Editar servicio" : "Nuevo servicio";
+}
+<h2>@ViewData["Title"]</h2>
+<form asp-action="@(editando ? "Actualizar" : "Crear")" method="post" class="col-md-6 px-0">
+    <div asp-validation-summary="ModelOnly" class="text-danger mb-2"></div>
+    <input type="hidden" asp-for="Id" />
+    <div class="mb-3">
+        <label asp-for="Nombre" class="form-label"></label>
+        <input asp-for="Nombre" class="form-control" />
+        <span asp-validation-for="Nombre" class="text-danger"></span>
+    </div>
+    <div class="mb-3">
+        <label asp-for="Precio" class="form-label">Precio (RD$)</label>
+        <input asp-for="Precio" class="form-control" type="number" step="0.01" min="1" />
+        <span asp-validation-for="Precio" class="text-danger"></span>
+    </div>
+    <div class="mb-3">
+        <label asp-for="DuracionMin" class="form-label">Duración (minutos)</label>
+        <input asp-for="DuracionMin" class="form-control" type="number" min="5" max="480" />
+        <span asp-validation-for="DuracionMin" class="text-danger"></span>
+    </div>
+    <div class="form-check mb-3">
+        <input asp-for="Activo" class="form-check-input" />
+        <label asp-for="Activo" class="form-check-label">Servicio activo</label>
+    </div>
+    <button type="submit" class="btn btn-success">Guardar</button>
+    <a class="btn btn-secondary" asp-action="Index">Cancelar</a>
+</form>

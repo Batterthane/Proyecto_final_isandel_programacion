@@ -1,0 +1,51 @@
+@model Cita
+@{
+    var editando = Model.Id != 0;
+    ViewData["Title"] = editando ? "Editar cita" : "Nueva cita";
+}
+<h2>@ViewData["Title"]</h2>
+<form asp-action="@(editando ? "Actualizar" : "Crear")" method="post" class="col-md-6 px-0">
+    <div asp-validation-summary="ModelOnly" class="text-danger mb-2"></div>
+    <input type="hidden" asp-for="Id" />
+    <div class="mb-3">
+        <label asp-for="ClienteId" class="form-label">Cliente</label>
+        <select asp-for="ClienteId" asp-items="ViewBag.Clientes" class="form-select">
+            <option value="0">-- Seleccione --</option>
+        </select>
+        <span asp-validation-for="ClienteId" class="text-danger"></span>
+    </div>
+    <div class="mb-3">
+        <label asp-for="BarberoId" class="form-label">Barbero</label>
+        <select asp-for="BarberoId" asp-items="ViewBag.Barberos" class="form-select">
+            <option value="0">-- Seleccione --</option>
+        </select>
+        <span asp-validation-for="BarberoId" class="text-danger"></span>
+    </div>
+    <div class="mb-3">
+        <label asp-for="ServicioId" class="form-label">Servicio</label>
+        <select asp-for="ServicioId" asp-items="ViewBag.Servicios" class="form-select">
+            <option value="0">-- Seleccione --</option>
+        </select>
+        <span asp-validation-for="ServicioId" class="text-danger"></span>
+    </div>
+    <div class="mb-3">
+        <label asp-for="FechaHora" class="form-label">Fecha y hora</label>
+        <input asp-for="FechaHora" type="datetime-local" class="form-control" />
+        <span asp-validation-for="FechaHora" class="text-danger"></span>
+    </div>
+    @if (editando)
+    {
+        <div class="mb-3">
+            <label asp-for="Estado" class="form-label"></label>
+            <select asp-for="Estado" asp-items="ViewBag.Estados" class="form-select"></select>
+            <span asp-validation-for="Estado" class="text-danger"></span>
+        </div>
+    }
+    <div class="mb-3">
+        <label asp-for="Notas" class="form-label"></label>
+        <textarea asp-for="Notas" class="form-control" rows="2"></textarea>
+        <span asp-validation-for="Notas" class="text-danger"></span>
+    </div>
+    <button type="submit" class="btn btn-success">Guardar</button>
+    <a class="btn btn-secondary" asp-action="Index">Cancelar</a>
+</form>

@@ -1,0 +1,80 @@
+@model List<CitaVista>
+@{
+    ViewData["Title"] = "Citas";
+    var esBarbero = User.IsInRole(Perfiles.Barbero);
+    var puedeEditar = !esBarbero;
+}
+<div class="d-flex justify-content-between align-items-center mb-3">
+    <h2>@(esBarbero ? "Mis citas" : "Citas")</h2>
+    @if (puedeEditar) { <a class="btn btn-success" asp-action="Crear">+ Nueva cita</a> }
+</div>
+
+<form method="get" class="row g-2 mb-3">
+    <div class="col-md-3">
+        <input type="date" name="fecha" value="@ViewBag.Fecha" class="form-control" />
+    </div>
+    <div class="col-md-3">
+        <select name="estado" class="form-select">
+            <option value="">Todos los estados</option>
+            @foreach (var e in (string[])ViewBag.Estados)
+            {
+                <option value="@e" selected="@(e == (string?)ViewBag.Estado)">@e</option>
+            }
+        </select>
+    </div>
+    <div class="col-auto">
+        <button class="btn btn-outline-dark">Filtrar</button>
+        <a class="btn btn-outline-secondary" asp-action="Index">Limpiar</a>
+    </div>
+</form>
+
+<div class="table-responsive">
+<table class="table table-striped table-bordered align-middle">
+    <thead class="table-dark">
+        <tr><th>Fecha y hora</th><th>Cliente</th><th>Barbero</th><th>Servicio</th><th>Precio</th><th>Estado</th><th>Acciones</th></tr>
+    </thead>
+    <tbody>
+    @foreach (var c in Model)
+    {
+        var clase = c.Estado switch
+        {
+            "Completada" => "bg-success",
+            "Cancelada" => "bg-secondary",
+            _ => "bg-warning text-dark"
+        };
+        <tr>
+            <td>@c.FechaHora.ToString("dd/MM/yyyy hh:mm tt")</td>
+            <td>@c.ClienteNombre</td>
+            <td>@c.BarberoNombre</td>
+            <td>@c.ServicioNombre</td>
+            <td>RD$ @c.Precio.ToString("N2")</td>
+            <td><span class="badge @clase">@c.Estado</span></td>
+            <td>
+                @if (c.Estado == "Pendiente")
+                {
+                    <form asp-action="CambiarEstado" asp-route-id="@c.Id" asp-route-estado="Completada" method="post" class="d-inline">
+                        <button type="submit" class="btn btn-sm btn-success">Completar</button>
+                    </form>
+                    <form asp-action="CambiarEstado" asp-route-id="@c.Id" asp-route-estado="Cancelada" method="post" class="d-inline"
+                          onsubmit="return confirm('¿Cancelar esta cita?');">
+                        <button type="submit" class="btn btn-sm btn-warning">Cancelar</button>
+                    </form>
+                }
+                @if (puedeEditar)
+                {
+                    <a class="btn btn-sm btn-primary" asp-action="Actualizar" asp-route-id="@c.Id">Editar</a>
+                    <form asp-action="Eliminar" asp-route-id="@c.Id" method="post" class="d-inline"
+                          onsubmit="return confirm('¿Eliminar esta cita?');">
+                        <button type="submit" class="btn btn-sm btn-danger">Eliminar</button>
+                    </form>
+                }
+            </td>
+        </tr>
+    }
+    @if (!Model.Any())
+    {
+        <tr><td colspan="7" class="text-center text-muted">No hay citas para mostrar.</td></tr>
+    }
+    </tbody>
+</table>
+</div>

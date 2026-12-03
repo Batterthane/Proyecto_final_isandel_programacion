@@ -1,0 +1,47 @@
+@{ ViewData["Title"] = "Inicio"; }
+<h2>Bienvenido, @User.Identity?.Name</h2>
+<p class="text-muted">Rol: <strong>@User.FindFirst(ClaimTypes.Role)?.Value</strong></p>
+
+<div class="row g-3 mt-1">
+    <div class="col-md-4">
+        <div class="card h-100"><div class="card-body">
+            <h5 class="card-title">Citas</h5>
+            <p class="card-text">@(User.IsInRole(Perfiles.Barbero) ? "Consulte y atienda sus citas del día." : "Agende, edite y controle las citas.")</p>
+            <a class="btn btn-dark" asp-controller="Citas" asp-action="Index">Ir a citas</a>
+        </div></div>
+    </div>
+    @if (User.IsInRole(Perfiles.Admin) || User.IsInRole(Perfiles.Recepcion))
+    {
+        <div class="col-md-4">
+            <div class="card h-100"><div class="card-body">
+                <h5 class="card-title">Clientes</h5>
+                <p class="card-text">Registre y administre los clientes de la barbería.</p>
+                <a class="btn btn-dark" asp-controller="Clientes" asp-action="Index">Ir a clientes</a>
+            </div></div>
+        </div>
+        <div class="col-md-4">
+            <div class="card h-100"><div class="card-body">
+                <h5 class="card-title">Servicios</h5>
+                <p class="card-text">Catálogo de servicios, precios y duración.</p>
+                <a class="btn btn-dark" asp-controller="Servicios" asp-action="Index">Ir a servicios</a>
+            </div></div>
+        </div>
+    }
+    @if (User.IsInRole(Perfiles.Admin))
+    {
+        <div class="col-md-4">
+            <div class="card h-100"><div class="card-body">
+                <h5 class="card-title">Usuarios</h5>
+                <p class="card-text">Cree usuarios y asigne roles de acceso.</p>
+                <a class="btn btn-dark" asp-controller="Usuarios" asp-action="Index">Ir a usuarios</a>
+            </div></div>
+        </div>
+        <div class="col-md-4">
+            <div class="card h-100"><div class="card-body">
+                <h5 class="card-title">Reportes</h5>
+                <p class="card-text">Ingresos, servicios más pedidos y rendimiento por barbero.</p>
+                <a class="btn btn-dark" asp-controller="Reportes" asp-action="Index">Ver reportes</a>
+            </div></div>
+        </div>
+    }
+</div>

@@ -1,0 +1,38 @@
+@model List<Servicio>
+@{
+    ViewData["Title"] = "Servicios";
+    var esAdmin = User.IsInRole(Perfiles.Admin);
+}
+<div class="d-flex justify-content-between align-items-center mb-3">
+    <h2>Servicios</h2>
+    @if (esAdmin) { <a class="btn btn-success" asp-action="Crear">+ Nuevo servicio</a> }
+</div>
+<div class="table-responsive">
+<table class="table table-striped table-bordered align-middle">
+    <thead class="table-dark">
+        <tr><th>Id</th><th>Servicio</th><th>Precio</th><th>Duración</th><th>Estado</th>@if (esAdmin) { <th>Acciones</th> }</tr>
+    </thead>
+    <tbody>
+    @foreach (var s in Model)
+    {
+        <tr>
+            <td>@s.Id</td>
+            <td>@s.Nombre</td>
+            <td>RD$ @s.Precio.ToString("N2")</td>
+            <td>@s.DuracionMin min</td>
+            <td><span class="badge @(s.Activo ? "bg-success" : "bg-secondary")">@(s.Activo ? "Activo" : "Inactivo")</span></td>
+            @if (esAdmin)
+            {
+                <td>
+                    <a class="btn btn-sm btn-primary" asp-action="Actualizar" asp-route-id="@s.Id">Editar</a>
+                    <form asp-action="Eliminar" asp-route-id="@s.Id" method="post" class="d-inline"
+                          onsubmit="return confirm('¿Eliminar este servicio?');">
+                        <button type="submit" class="btn btn-sm btn-danger">Eliminar</button>
+                    </form>
+                </td>
+            }
+        </tr>
+    }
+    </tbody>
+</table>
+</div>

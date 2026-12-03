@@ -1,0 +1,32 @@
+@model List<Usuario>
+@{ ViewData["Title"] = "Usuarios"; }
+<div class="d-flex justify-content-between align-items-center mb-3">
+    <h2>Usuarios del sistema</h2>
+    <a class="btn btn-success" asp-action="Crear">+ Nuevo usuario</a>
+</div>
+<div class="table-responsive">
+<table class="table table-striped table-bordered align-middle">
+    <thead class="table-dark">
+        <tr><th>Id</th><th>Nombre</th><th>Usuario</th><th>Rol</th><th>Estado</th><th>Acciones</th></tr>
+    </thead>
+    <tbody>
+    @foreach (var u in Model)
+    {
+        <tr>
+            <td>@u.Id</td>
+            <td>@u.NombreCompleto</td>
+            <td>@u.NombreUsuario</td>
+            <td>@u.RolNombre</td>
+            <td><span class="badge @(u.Activo ? "bg-success" : "bg-secondary")">@(u.Activo ? "Activo" : "Inactivo")</span></td>
+            <td>
+                <a class="btn btn-sm btn-primary" asp-action="Actualizar" asp-route-id="@u.Id">Editar</a>
+                <form asp-action="Eliminar" asp-route-id="@u.Id" method="post" class="d-inline"
+                      onsubmit="return confirm('¿Eliminar este usuario?');">
+                    <button type="submit" class="btn btn-sm btn-danger">Eliminar</button>
+                </form>
+            </td>
+        </tr>
+    }
+    </tbody>
+</table>
+</div>
